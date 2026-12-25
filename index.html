@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light-indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>轻舟 UI 主题配色预览 · 多场景软件桌移同屏</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Unified Minimal Top Bar -->
+  <header class="top-bar">
+    <!-- Home Bar Left -->
+    <div class="bar-group" id="homeBarLeft">
+      <div class="brand">
+        <span class="brand-mark">轻</span>
+        <span>UI 主题配色预览</span>
+      </div>
+      <span class="bar-hint">多场景软件界面库 · 点击卡片进入桌移同屏配色</span>
+    </div>
+
+    <!-- Detail Bar Left (Hidden on Home) -->
+    <div class="bar-group is-hidden" id="detailBarLeft">
+      <button class="btn btn-outline btn-sm back-btn" id="backHomeBtn" type="button">
+        <span>←</span>
+        <span>返回主页</span>
+      </button>
+      <span class="bar-sep"></span>
+      <div class="detail-app-identity">
+        <span class="detail-app-icon" id="detailAppIcon">✓</span>
+        <div>
+          <div class="detail-app-name" id="detailAppName">轻舟任务</div>
+          <div class="detail-app-sub" id="detailAppSub">效率协作 · 桌移同屏预览</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Bar Right: Streamlined Dual-Mode Theme Switcher + Copy Agent Prompt -->
+    <div class="bar-group detail-bar-right is-hidden" id="detailBarRight">
+      <div class="theme-picker-wrap" id="themePickerWrap">
+        <div class="theme-bar" id="themeBar" role="radiogroup" aria-label="选择主题配色"></div>
+        <div class="theme-popover is-hidden" id="themePopover" role="dialog" aria-label="浅色与深色配对主题选择"></div>
+      </div>
+      <button class="btn btn-primary btn-sm copy-prompt-btn" id="copyAgentPromptBtn" type="button" title="复制当前设计的结构化提示词，直接粘贴给 AI Agent 开发">
+        <span>📋</span>
+        <span>复制 Agent 提示词</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Homepage: Multi-Function Software Cards Gallery -->
+  <main class="home-view" id="homeView" aria-label="软件场景列表">
+    <div class="home-inner">
+      <section class="home-hero">
+        <div class="home-hero-badge"><span class="dot"></span>32 款软件界面 · 20 款口碑原生样板 · 桌移同屏</div>
+        <h1 class="home-title">选择一款软件界面，进入主题配色预览</h1>
+        <p class="home-desc">收录 Linear、Arc、Raycast、Stripe、Things 3、Figma、Notion、Spotify、Discord、Slack、Telegram、Obsidian、Vercel、GitHub、Cursor、Bear 等 20 款口碑样板（保留各自原生浅/深双模式），以及 12 类全量控件场景。</p>
+      </section>
+
+      <div class="home-filters" id="homeFilters" role="tablist" aria-label="按软件分类筛选"></div>
+
+      <section class="app-grid" id="appGrid" aria-label="软件设计卡片"></section>
+    </div>
+  </main>
+
+  <!-- Detail View: Default Dual-Screen (Desktop + Mobile Side-by-Side) -->
+  <main class="stage mode-dual is-hidden" id="detailView" aria-label="桌移同屏主题配色预览">
+    <!-- 0. Left Partial Color Tuner Panel -->
+    <aside class="color-tuner" id="colorTuner" aria-label="局部颜色微调">
+      <div class="tuner-top">
+        <button class="btn btn-outline btn-sm tuner-reset-btn" id="resetColorsBtn" type="button">
+          <span>↺</span>
+          <span>重置配色</span>
+        </button>
+        <div class="tuner-heading">
+          <span>局部调色</span>
+          <span class="tuner-count" id="tunerModCount">默认</span>
+        </div>
+      </div>
+      <div class="tuner-list" id="tunerList"></div>
+    </aside>
+
+    <!-- 1. Desktop Software Client -->
+    <section class="desktop-window" id="desktopApp" aria-label="桌面端客户端预览"></section>
+
+    <!-- 2. Mobile App Frame -->
+    <section class="phone-wrap" id="mobileApp" aria-label="移动端 App 预览">
+      <div class="phone-device">
+        <div class="phone-screen">
+          <div class="m-statusbar">
+            <span>09:41</span>
+            <span class="m-island"></span>
+            <span>5G 100%</span>
+          </div>
+          <div class="m-header">
+            <div style="min-width:0;">
+              <div class="m-header-title" id="mHeaderTitle">今日任务</div>
+              <div class="m-header-sub" id="mHeaderSub">实时同步桌面端</div>
+            </div>
+            <span class="badge b-primary" id="mThemeTag">极简靛蓝</span>
+          </div>
+
+          <div class="m-body" id="mobileBody"></div>
+
+          <button class="m-fab is-hidden" id="mobileFab" type="button" title="快速新建">+</button>
+
+          <nav class="m-tabbar" id="mobileTabBar" aria-label="移动底部导航"></nav>
+          <div class="m-home"></div>
+
+          <!-- In-Phone Bottom Sheet -->
+          <div class="m-sheet-bg" id="mSheetBg"></div>
+          <div class="m-sheet" id="mSheet">
+            <div class="sheet-pill"></div>
+            <div id="mSheetContent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Modal -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="apps.js"></script>
+  <script src="apps-extra.js"></script>
+  <script src="apps-showcase.js"></script>
+  <script src="apps-showcase-2.js"></script>
+  <script src="apps-showcase-3.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
